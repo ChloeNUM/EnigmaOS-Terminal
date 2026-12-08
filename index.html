@@ -172,7 +172,7 @@ const filesystem = {
                       > age: 18
                       > height: 4 ft 10 in` 
 },
-"Picture1.img": {type: "img",icon:"image", content:"Dira1.png"}
+"dira1.img": {type: "img",icon:"image", content:"Dira1.png"}
 }},
                   
                 "kyo": { type: "dir", icon: "folder", children: {
@@ -189,7 +189,7 @@ const filesystem = {
                       > age: unknown
                       > height: 1ft 6in`
 },
-"Picture1.img": {type: "img",icon:"image", content:"Kyo1.png"}
+"kyo1.img": {type: "img",icon:"image", content:"Kyo1.png"}
 }}}},
                   "novian": {type: "dir", icon: "world", children: {
                   "info.txt": { type: "text", icon: "text", content:`
@@ -270,7 +270,7 @@ async function processcmd(cmd, arg) {
   if (cmd === 'read') {
     const file = current.children ? current.children[arg] : null;
     if (file && file.type === 'text') {await printline(`> ${file.content}`);}
-    else if (file && file.type === 'image') {
+    else if (file && file.type === 'img') {
       const imgElement = document.createElement('img')
       const targetFileName = file.file || arg;
       imgElement.src = file.content; //backquotes refused to work??
